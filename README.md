@@ -115,8 +115,8 @@ The driver never makes an executable path configurable through HTTP.
 
 Cisco is specialized for AI skills; its coverage does not extend to arbitrary
 binaries, compromised dependencies, future commits, advanced malware, or
-runtime behavior. The scanner itself is a third-party tool. This MVP's adapter
-was validated with controlled fixtures, not a live installed Cisco release.
+runtime behavior. The scanner itself is a third-party tool. The v0.1.0 adapter was validated
+on macOS ARM64 with the actual Cisco scanner 2.3.4 (see Validation below).
 Do not use it as an antivirus replacement or an unattended execution gate.
 
 ## Data handling and evidence
@@ -139,6 +139,21 @@ Tests cover mock GitHub snapshots, integrity, URL restrictions, coverage,
 documentary criteria, cost uncertainty, security gate/driver fixtures,
 local HTTP routes, caching and budget. Live GitHub and Cisco integration are
 not claimed validated by the offline suite.
+
+## Validation
+
+Maintainer-reported checks on macOS ARM64, Python 3.12.16 (2026-12-24):
+
+- 20/20 automated tests passed.
+- Live GitHub + local HTTP evaluation: pinned commit `68e751caee45762643d8a96c669d18b0a1567148`, nine of nine files inspected, no target code executed.
+- Actual [Cisco AI Defense Skill Scanner 2.3.4](https://pypi.org/project/cisco-ai-skill-scanner/2.3.4/) installed in an isolated virtual environment from 104 binary wheels whose SHA-256 digests matched PyPI; dependency consistency check passed. The main ARM64 wheel was pinned to SHA-256 `ee61f7ab5971bea7d37e37d9321bfcb2439b519bbd702fe119f98083e5a1b77f`.
+- Benign synthetic skill: SAFE, no findings, adapter `CLEAR`.
+- Adversarial synthetic skill: CRITICAL, one finding, adapter `BLOCK`.
+
+These two controlled examples validate the real CLI integration and one detection case,
+not general detection accuracy. Hash verification establishes artifact integrity, not
+absence of vulnerabilities. No optional cloud analyzers or API keys were enabled by
+RepoFit during the tests. The HTTP API is still local-only, not a hosted service.
 
 ## License
 
